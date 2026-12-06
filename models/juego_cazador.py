@@ -68,9 +68,11 @@ class JuegoCazador:
             print(f"Password: {password}")
             print(f"trunk: {cofre.describe()}")
             print(f"score: {self.score}")
+            print(f"="*20)
 
             try:
-                game_continue = str(input("Keep playing? [y/n]\n"))
+                print("Keep playing? [y/n]")
+                game_continue = str(input())
             except ValueError as exc:
                 continue
 
