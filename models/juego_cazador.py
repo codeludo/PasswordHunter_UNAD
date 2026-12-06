@@ -59,7 +59,7 @@ class JuegoCazador:
                 length = self.get_length()
                 error_rate = random.random()
                 password = Password.generate_password(length, error_rate)
-            except (NotNumericalDataError, PasswordTooShortError) as exc:
+            except (NotNumericalDataError, PasswordTooShortError):
                 continue
 
             cofre = self.process_password(password)
@@ -72,8 +72,7 @@ class JuegoCazador:
             print(f"="*20)
 
             try:
-                print("Keep playing? [y/n]")
-                game_continue = str(input())
+                game_continue = str(input("Keep playing? [y/n]\n"))
             except ValueError as exc:
                 continue
 
