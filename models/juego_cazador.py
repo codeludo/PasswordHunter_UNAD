@@ -70,7 +70,7 @@ class JuegoCazador:
 
             self.rounds += 1
             print(f"Password: {password}")
-            print(f"trunk: {cofre}")
+            print(f"trunk: {cofre.describe()}")
             print(f"score: {self.score}")
 
             try:
