@@ -32,9 +32,19 @@ def test_get_length_invalid(monkeypatch):
         juego.get_length()
 
 def test_game(monkeypatch):
-    inputs = iter(["abc", "100", "12", "n"])
+    inputs = iter(["abc", "-1", "79", "n"])
     monkeypatch.setattr("builtins.input", lambda _: next(inputs))
     juego = JuegoCazador()
     juego.game()
     assert juego.rounds == 1
 
+def test_game_valid_boundary(monkeypatch):
+    inputs = iter(["100", "y"] * 199 + ["100", "n"])
+    monkeypatch.setattr("builtins.input", lambda _: next(inputs))
+    monkeypatch.setattr("random.random", lambda: 0.99)
+
+    juego = JuegoCazador()
+    juego.game()
+    assert juego.rounds == 200
+    assert len(juego.cofres) == 200
+    assert isinstance(juego.cofres[199], CofreMaldito)

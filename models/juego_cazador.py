@@ -1,7 +1,7 @@
 import random
 
 from models.cofre.cofre import Cofre
-from exceptions.errors import PasswordTooShortError, PasswordTooLongError, CapitalLetterMissingError, LowercaseLetterMissingError, NumberMissingError, SpecialCharacterMissingError, CharacterRepetitionError, NotNumericalDataError
+from exceptions.errors import PasswordTooShortError, CapitalLetterMissingError, LowercaseLetterMissingError, NumberMissingError, SpecialCharacterMissingError, CharacterRepetitionError, NotNumericalDataError, ImpossibleConditionsError
 
 from models.cofre.cofre_comun import CofreComun
 from models.cofre.cofre_legendario import CofreLegendario
@@ -16,13 +16,6 @@ class JuegoCazador:
         "raro": CofreRaro,
         "legendario": CofreLegendario,
         "maldito": CofreMaldito
-    }
-
-    cofres_score = {
-        "comun": 10,
-        "raro": 25,
-        "legendario": 50,
-        "maldito": -20
     }
 
     def __init__(self):
@@ -41,7 +34,7 @@ class JuegoCazador:
             self.cofres.append(cofre)
             self.score += cofre.open()
             return cofre
-        except (PasswordTooShortError, PasswordTooLongError, CapitalLetterMissingError, LowercaseLetterMissingError, NumberMissingError, SpecialCharacterMissingError, CharacterRepetitionError):
+        except (PasswordTooShortError, CapitalLetterMissingError, LowercaseLetterMissingError, NumberMissingError, SpecialCharacterMissingError, CharacterRepetitionError):
             cofre_maldito = self.cofre_type["maldito"]()
             self.score += cofre_maldito.open()
             self.cofres.append(cofre_maldito)
@@ -50,20 +43,23 @@ class JuegoCazador:
 
     def get_length(self) -> int:
         try:
-            return int(input("Please enter the password's length. [8 - 79]"))
+            return int(input("Please enter the password's length. [min: 8]\n"))
 
         except ValueError as exc:
             raise NotNumericalDataError("Not a number received") from exc
 
 
     def game(self):
+        print("="*80)
+        print("\t"*4+"Password Hunter")
+        print("="*80)
         while self.gameOn:
 
             try:
                 length = self.get_length()
-                password = Password.generate_password(length)
-
-            except (NotNumericalDataError, PasswordTooLongError, PasswordTooShortError):
+                error_rate = random.random()
+                password = Password.generate_password(length, error_rate)
+            except (NotNumericalDataError, PasswordTooShortError) as exc:
                 continue
 
             cofre = self.process_password(password)
@@ -74,7 +70,7 @@ class JuegoCazador:
             print(f"score: {self.score}")
 
             try:
-                game_continue = str(input("Keep playing [y/n]"))
+                game_continue = str(input("Keep playing? [y/n]\n"))
             except ValueError as exc:
                 continue
 
@@ -82,9 +78,3 @@ class JuegoCazador:
                 self.gameOn = False
             elif game_continue == "y":
                 continue
-            
-
-
-            
-
-
