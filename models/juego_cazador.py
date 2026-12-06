@@ -68,6 +68,7 @@ class JuegoCazador:
             print(f"Password: {password}")
             print(f"trunk: {cofre.describe()}")
             print(f"score: {self.score}")
+            print(f"rounds: {self.rounds}")
             print(f"="*20)
 
             try:
